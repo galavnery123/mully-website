@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mully — Design 3: Bold & Fresh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Clash+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f5f2ee;
+  --bg2: #ede9e3;
+  --dark: #0f0f0f;
+  --dark2: #1c1c1c;
+  --mint-color: #00c77a;
+  --mint-bg: #e8fff4;
+  --peach-color: #ff6b35;
+  --peach-bg: #fff0ea;
+  --menthol-color: #00b4d8;
+  --menthol-bg: #e8f8ff;
+  --tobacco-color: #c87941;
+  --tobacco-bg: #fff4ea;
+  --muted: #888;
+  --border: rgba(15,15,15,0.1);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--dark); overflow-x: hidden; line-height: 1.6; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 4rem;
+  background: rgba(245,242,238,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 2px solid var(--dark);
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem; letter-spacing: 0.12em;
+  color: var(--dark); text-decoration: none;
+}
+.nav-logo span { color: var(--mint-color); }
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--dark); }
+.nav-cta {
+  background: var(--dark) !important; color: var(--bg) !important;
+  padding: 0.55rem 1.4rem; border-radius: 100px; font-weight: 700 !important;
+}
+.nav-cta:hover { background: var(--dark2) !important; }
+
+/* TICKER */
+.ticker {
+  background: var(--dark); color: var(--bg);
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 0.6rem 0; overflow: hidden; white-space: nowrap; margin-top: 65px;
+}
+.ticker-track { display: inline-flex; animation: ticker 22s linear infinite; }
+.ticker-track span { padding: 0 2.5rem; }
+.ticker-track span::after { content: '◆'; margin-left: 2.5rem; color: var(--mint-color); }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* HERO */
+.hero {
+  min-height: 90vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: stretch; position: relative; overflow: hidden;
+}
+
+.hero-left {
+  background: var(--dark); color: var(--bg);
+  padding: 5rem 4rem; display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.hero-left::after {
+  content: ''; position: absolute;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,199,122,0.12), transparent 60%);
+  bottom: -200px; right: -200px; pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: rgba(0,199,122,0.15); border: 1px solid rgba(0,199,122,0.3);
+  color: var(--mint-color); padding: 0.4rem 1rem; border-radius: 100px;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 2rem; width: fit-content;
+}
+
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4rem, 7vw, 8rem);
+  line-height: 0.95; margin-bottom: 2rem;
+  letter-spacing: 0.02em;
+}
+.hero h1 .accent { color: var(--mint-color); }
+
+.hero-desc { font-size: 1rem; color: rgba(245,242,238,0.6); max-width: 400px; line-height: 1.75; margin-bottom: 2.5rem; font-weight: 300; }
+
+.hero-actions { display: flex; gap: 1rem; align-items: center; }
+.btn-primary {
+  background: var(--mint-color); color: var(--dark);
+  padding: 1rem 2.2rem; border-radius: 100px;
+  font-size: 0.82rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.25s; display: inline-block;
+}
+.btn-primary:hover { background: #00e089; transform: translateY(-2px); }
+.btn-ghost {
+  background: transparent; color: rgba(245,242,238,0.8);
+  padding: 1rem 2.2rem; border-radius: 100px;
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  text-decoration: none; border: 2px solid rgba(245,242,238,0.2);
+  transition: all 0.25s; cursor: pointer; display: inline-block;
+}
+.btn-ghost:hover { border-color: rgba(245,242,238,0.6); color: var(--bg); }
+
+.hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid rgba(245,242,238,0.1); }
+.stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--mint-color); line-height: 1; letter-spacing: 0.05em; }
+.stat-label { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(245,242,238,0.4); margin-top: 0.2rem; }
+
+/* HERO RIGHT - FLAVOR GRID */
+.hero-right {
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+}
+
+.flavor-tile {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 2.5rem 2rem; text-align: center;
+  cursor: pointer; transition: filter 0.3s;
+  position: relative; overflow: hidden; text-decoration: none;
+}
+.flavor-tile:hover { filter: brightness(0.92); }
+
+.flavor-tile-mint { background: var(--mint-bg); border-right: 2px solid var(--dark); border-bottom: 2px solid var(--dark); }
+.flavor-tile-peach { background: var(--peach-bg); border-bottom: 2px solid var(--dark); }
+.flavor-tile-menthol { background: var(--menthol-bg); border-right: 2px solid var(--dark); }
+.flavor-tile-tobacco { background: var(--tobacco-bg); }
+
+.flavor-tile img { width: 90px; height: 90px; object-fit: contain; margin-bottom: 1rem; transition: transform 0.3s; }
+.flavor-tile:hover img { transform: scale(1.1) translateY(-4px); }
+.flavor-tile-emoji { font-size: 3rem; margin-bottom: 1rem; }
+
+.flavor-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem; letter-spacing: 0.06em;
+  color: var(--dark); line-height: 1;
+}
+.flavor-desc { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.4rem; }
+.flavor-tile-mint .flavor-desc { color: var(--mint-color); }
+.flavor-tile-peach .flavor-desc { color: var(--peach-color); }
+.flavor-tile-menthol .flavor-desc { color: var(--menthol-color); }
+.flavor-tile-tobacco .flavor-desc { color: var(--tobacco-color); }
+
+.flavor-corner-tag {
+  position: absolute; top: 1rem; right: 1rem;
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.25rem 0.6rem; border-radius: 100px;
+}
+.flavor-tile-mint .flavor-corner-tag { background: var(--mint-color); color: var(--dark); }
+.flavor-tile-peach .flavor-corner-tag { background: var(--peach-color); color: #fff; }
+.flavor-tile-menthol .flavor-corner-tag { background: var(--menthol-color); color: #fff; }
+.flavor-tile-tobacco .flavor-corner-tag { background: var(--tobacco-color); color: #fff; }
+
+/* MARQUEE STRIP */
+.marquee-strip {
+  background: var(--mint-color); color: var(--dark);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem; letter-spacing: 0.15em;
+  padding: 0.8rem 0; overflow: hidden; white-space: nowrap;
+  border-top: 2px solid var(--dark); border-bottom: 2px solid var(--dark);
+}
+.marquee-track { display: inline-flex; animation: ticker 18s linear infinite; gap: 0; }
+.marquee-track span { padding: 0 2rem; }
+.marquee-track span::after { content: '✦'; margin-left: 2rem; opacity: 0.5; }
+
+/* BENEFITS */
+.benefits-section { padding: 6rem 4rem; background: var(--bg2); border-top: 2px solid var(--dark); border-bottom: 2px solid var(--dark); }
+.benefits-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.benefits-left .label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--mint-color); margin-bottom: 1rem; }
+.benefits-left h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 5vw, 5rem); line-height: 0.95; letter-spacing: 0.03em; margin-bottom: 2rem; }
+.benefits-left h2 em { color: var(--peach-color); font-style: normal; }
+.benefits-left p { color: var(--muted); font-size: 1rem; line-height: 1.75; max-width: 420px; font-weight: 300; margin-bottom: 2rem; }
+
+.benefit-list { display: flex; flex-direction: column; gap: 0; }
+.benefit-item {
+  display: flex; align-items: center; gap: 1.2rem;
+  padding: 1.2rem 0; border-bottom: 1px solid var(--border);
+  transition: padding-left 0.25s;
+}
+.benefit-item:first-child { border-top: 1px solid var(--border); }
+.benefit-item:hover { padding-left: 0.5rem; }
+.benefit-dot {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; flex-shrink: 0; font-weight: 700;
+  border: 2px solid var(--dark);
+}
+.benefit-text-title { font-size: 0.9rem; font-weight: 700; color: var(--dark); margin-bottom: 0.15rem; }
+.benefit-text-desc { font-size: 0.8rem; color: var(--muted); font-weight: 300; line-height: 1.5; }
+
+/* BIG STATEMENT */
+.statement-section {
+  background: var(--dark); color: var(--bg);
+  padding: 5rem 4rem; text-align: center;
+  position: relative; overflow: hidden;
+}
+.statement-section::before {
+  content: 'MULLY';
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  font-family: 'Bebas Neue', sans-serif; font-size: 20rem; letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.03); white-space: nowrap; pointer-events: none;
+  line-height: 1;
+}
+.statement-section h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 6vw, 6rem); letter-spacing: 0.04em;
+  line-height: 1; position: relative; z-index: 1; margin-bottom: 1.5rem;
+}
+.statement-section h2 em { color: var(--mint-color); font-style: normal; }
+.statement-section p { color: rgba(245,242,238,0.55); font-size: 1.05rem; max-width: 480px; margin: 0 auto 2.5rem; font-weight: 300; line-height: 1.75; position:relative;z-index:1; }
+.btn-light {
+  background: var(--bg); color: var(--dark);
+  padding: 1rem 2.5rem; border-radius: 100px;
+  font-size: 0.85rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.25s; display: inline-block; position:relative;z-index:1;
+}
+.btn-light:hover { background: var(--mint-color); transform: translateY(-2px); }
+
+/* TESTIMONIALS */
+.testimonials-section { padding: 5rem 4rem; background: var(--bg); border-top: 2px solid var(--dark); }
+.testimonials-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; }
+.testimonials-header h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 4vw, 4rem); letter-spacing: 0.04em; }
+.testimonials-header h2 em { color: var(--peach-color); font-style: normal; }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.testimonial-card {
+  background: var(--bg2); border: 2px solid var(--dark); border-radius: 8px; padding: 2rem;
+  position: relative; transition: all 0.25s;
+}
+.testimonial-card:hover { background: var(--dark); color: var(--bg); }
+.testimonial-card:hover .testimonial-text { color: rgba(245,242,238,0.65); }
+.stars { font-size: 0.85rem; margin-bottom: 1rem; }
+.testimonial-text { font-size: 0.9rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.5rem; font-style: italic; transition: color 0.25s; }
+.author-name { font-weight: 700; font-size: 0.9rem; }
+.author-tag { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mint-color); margin-top: 0.15rem; }
+
+/* FOOTER */
+footer { background: var(--dark); color: var(--bg); border-top: 2px solid rgba(255,255,255,0.1); padding: 3.5rem 4rem; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; margin-bottom: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; letter-spacing: 0.1em; margin-bottom: 0.8rem; }
+.footer-logo span { color: var(--mint-color); }
+.footer-tagline { font-size: 0.84rem; color: rgba(245,242,238,0.45); line-height: 1.65; max-width: 280px; font-weight: 300; }
+.footer-col h4 { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mint-color); margin-bottom: 1.2rem; font-weight: 700; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-col ul a { font-size: 0.84rem; color: rgba(245,242,238,0.45); text-decoration: none; font-weight: 300; transition: color 0.2s; }
+.footer-col ul a:hover { color: var(--bg); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-legal { font-size: 0.7rem; color: rgba(245,242,238,0.25); max-width: 600px; line-height: 1.6; }
+.footer-copy { font-size: 0.7rem; color: rgba(245,242,238,0.2); }
+
+/* DESIGN LABEL */
+.design-label {
+  position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 200;
+  background: var(--dark); color: var(--mint-color);
+  padding: 0.5rem 1rem; border-radius: 100px;
+  border: 2px solid var(--mint-color);
+  font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+
+<div class="design-label">🎨 Design 3 — Bold &amp; Fresh</div>
+
+<nav>
+  <a href="#" class="nav-logo">MULL<span>Y</span></a>
+  <ul class="nav-links">
+    <li><a href="#flavors">Flavors</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="https://mully.org/collections/all" class="nav-cta" target="_blank">Shop Now</a></li>
+  </ul>
+</nav>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>Adult Use Only</span><span>Nicotine Free</span><span>Natural Mullein</span><span>4 Bold Flavors</span><span>500 Puffs</span><span>100% Recyclable</span>
+    <span>Adult Use Only</span><span>Nicotine Free</span><span>Natural Mullein</span><span>4 Bold Flavors</span><span>500 Puffs</span><span>100% Recyclable</span>
+  </div>
+</div>
+
+<section class="hero">
+  <!-- LEFT SIDE -->
+  <div class="hero-left">
+    <div class="hero-badge">18+ · Adult Use Only</div>
+    <h1>BREAK<br>THE<br><span class="accent">HABIT.</span></h1>
+    <p class="hero-desc">Mully replaces nicotine with nature. Four bold flavors of pure mullein — the puff, the pause, the exhale. Zero addiction.</p>
+    <div class="hero-actions">
+      <a href="https://mully.org/collections/all" class="btn-primary" target="_blank">Shop Now</a>
+      <a href="#benefits" class="btn-ghost">Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">4</div><div class="stat-label">Flavors</div></div>
+      <div><div class="stat-num">500</div><div class="stat-label">Puffs</div></div>
+      <div><div class="stat-num">0%</div><div class="stat-label">Nicotine</div></div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE - FLAVOR TILES -->
+  <div class="hero-right" id="flavors">
+    <a class="flavor-tile flavor-tile-mint" href="https://mully.org/products/mullein-mint-500-puffs" target="_blank">
+      <div class="flavor-corner-tag">$19.99</div>
+      <img src="https://mully.org/cdn/shop/files/Untitled_design_3.svg?v=1737043782" alt="Mint" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div class="flavor-tile-emoji" style="display:none;">🌿</div>
+      <div class="flavor-name">MINT</div>
+      <div class="flavor-desc">Refreshing · Cool</div>
+    </a>
+    <a class="flavor-tile flavor-tile-peach" href="https://mully.org/products/peach-diffuser" target="_blank">
+      <div class="flavor-corner-tag">$19.99</div>
+      <img src="https://mully.org/cdn/shop/files/MULLY_9b1c961e-7625-4ff2-a551-3332f286d65e.svg?v=1743117632" alt="Peach" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div class="flavor-tile-emoji" style="display:none;">🍑</div>
+      <div class="flavor-name">PEACH</div>
+      <div class="flavor-desc">Sweet · Fruity</div>
+    </a>
+    <a class="flavor-tile flavor-tile-menthol" href="https://mully.org/products/mullein-menthol-diffuser" target="_blank">
+      <div class="flavor-corner-tag">$19.99</div>
+      <img src="https://mully.org/cdn/shop/files/MULLY_2_72c15355-01f6-4994-98dd-fba28cc3cdd2.png?v=1743206571" alt="Menthol" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div class="flavor-tile-emoji" style="display:none;">❄️</div>
+      <div class="flavor-name">MENTHOL</div>
+      <div class="flavor-desc">Cool · Crisp</div>
+    </a>
+    <a class="flavor-tile flavor-tile-tobacco" href="https://mully.org/products/mullein-tobacco-diffuser" target="_blank">
+      <div class="flavor-corner-tag">$19.99</div>
+      <img src="https://mully.org/cdn/shop/files/MULLY_3_6d8a0ec1-80ab-4f33-80ad-0933270f38ea.png?v=1743206802" alt="Tobacco" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div class="flavor-tile-emoji" style="display:none;">🍂</div>
+      <div class="flavor-name">TOBACCO</div>
+      <div class="flavor-desc">Smooth · Rich</div>
+    </a>
+  </div>
+</section>
+
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>NICOTINE FREE</span><span>NATURAL MULLEIN</span><span>500 PUFFS</span><span>4 FLAVORS</span><span>FULLY RECYCLABLE</span><span>FAST SHIPPING</span>
+    <span>NICOTINE FREE</span><span>NATURAL MULLEIN</span><span>500 PUFFS</span><span>4 FLAVORS</span><span>FULLY RECYCLABLE</span><span>FAST SHIPPING</span>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section class="benefits-section" id="benefits">
+  <div class="benefits-inner">
+    <div class="benefits-left">
+      <div class="label">Why Mully?</div>
+      <h2>BUILT FOR THE <em>HABIT.</em><br>NOT THE HIGH.</h2>
+      <p>Every Mully device is built around one idea: give your hands and mind the familiar ritual — without any of the harm. No nicotine. No tobacco. No guilt.</p>
+      <a href="https://mully.org/collections/all" class="btn-primary" style="background:var(--dark);color:var(--bg);border-radius:100px;" target="_blank">Shop Now →</a>
+    </div>
+    <div class="benefit-list">
+      <div class="benefit-item">
+        <div class="benefit-dot" style="background:var(--mint-bg);border-color:var(--mint-color);">🌿</div>
+        <div><div class="benefit-text-title">All-Natural Mullein Extract</div><div class="benefit-text-desc">Centuries-old botanical, trusted for its soothing properties.</div></div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-dot" style="background:var(--peach-bg);border-color:var(--peach-color);">🚭</div>
+        <div><div class="benefit-text-title">Zero Nicotine, Zero Addiction</div><div class="benefit-text-desc">Satisfies the ritual without any addictive substances.</div></div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-dot" style="background:var(--menthol-bg);border-color:var(--menthol-color);">💨</div>
+        <div><div class="benefit-text-title">500 Satisfying Puffs</div><div class="benefit-text-desc">Pocket-sized. Sleek. 500 full draws per device.</div></div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-dot" style="background:var(--tobacco-bg);border-color:var(--tobacco-color);">♻️</div>
+        <div><div class="benefit-text-title">100% Recyclable</div><div class="benefit-text-desc">Good for you — and the planet you're breathing on.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement-section">
+  <h2>THE RITUAL<br>WITHOUT THE <em>RISK.</em></h2>
+  <p>Mully is for anyone ready to replace a bad habit with something better. Start your ritual today.</p>
+  <a href="https://mully.org/collections/all" class="btn-light" target="_blank">Shop All Diffusers →</a>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="reviews">
+  <div class="testimonials-header">
+    <div>
+      <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:var(--mint-color);margin-bottom:0.5rem;">Real Stories</div>
+      <h2>WHAT THEY'RE<br><em>SAYING</em></h2>
+    </div>
+    <a href="https://mully.org/collections/all" class="btn-primary" target="_blank" style="border-radius:100px;background:var(--dark);color:var(--bg);">Shop Now</a>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Since using Mully, my cravings have dropped noticeably. The mint flavor is so refreshing — a complete game-changer."</p>
+      <div class="author-name">Jessica R.</div><div class="author-tag">Helped Me Quit Vaping</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Skeptical at first, but it really does give you something to do when the habit kicks in. Couldn't be happier."</p>
+      <div class="author-name">John P.</div><div class="author-tag">Glad I Switched</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Made such a real difference in my daily routine. I feel brand new and recommend it to anyone trying to quit."</p>
+      <div class="author-name">Pablo M.</div><div class="author-tag">Feel Brand New</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">MULL<span>Y</span></div>
+      <p class="footer-tagline">Breathe better, live cleaner. Mullein diffusers to help adults replace harmful habits — naturally and boldly.</p>
+    </div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="#">Mint Diffuser</a></li><li><a href="#">Peach Diffuser</a></li><li><a href="#">Menthol Diffuser</a></li><li><a href="#">Tobacco Diffuser</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="#">Home</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-legal">© 2026 Mully. Not evaluated by the FDA. Not intended to diagnose, treat, cure, or prevent any disease. Adult use only (18+).</p>
+    <div class="footer-copy">mully.org</div>
+  </div>
+</footer>
+</body>
+</html>
